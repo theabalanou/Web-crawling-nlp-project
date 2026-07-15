@@ -1,0 +1,9 @@
+requests
+beautifulsoup4
+lxml
+pymongo
+nltk
+scikit-learn
+matplotlib
+seaborn
+jupyter
