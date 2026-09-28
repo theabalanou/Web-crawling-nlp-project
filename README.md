@@ -42,4 +42,18 @@ jupyter notebook NLP_analysis.ipynb
 📊 Results & Visualization
 The pipeline successfully processes raw HTML into structured TF-IDF vectors. The generated Heatmap highlights semantic similarities between articles (e.g., matching articles about financial indexes and market trends with high cosine similarity scores).
 
+## 🧪 Search Engine Evaluation: Manual vs. Automated Models
+
+To validate the Information Retrieval process, I compared a mathematical manual calculation of TF-IDF (using the `lnc.ltn` weighting scheme) against MongoDB's native Text Search and Python's `scikit-learn`.
+
+| Rank | Manual Calculation (lnc.ltn) | MongoDB (Text Search) | Python (Scikit-Learn) |
+| :---: | :--- | :--- | :--- |
+| **1st** | Document 4 (0.456) | Document 4 (1.066) | Document 2 (0.401) |
+| **2nd** | Document 3 (0.419) | Document 2 (0.916) | Document 3 (0.192) |
+| **3rd** | Document 2 (0.181) | Document 3 (0.555) | Document 4 (0.174) |
+| **4th** | Document 1 (0.000) | Document 1 (Not Returned) | Document 1 (0.000) |
+
+**Key Takeaway:** 
+The discrepancy in the automated rankings perfectly highlights the critical role of **Text Preprocessing (Stemming)** in non-English languages. The manual method strictly grouped word roots (e.g., "διαχείριση" and "διαχείρισή"), leading to high semantic accuracy. Conversely, the automated scripts running without a dedicated Greek stemmer defaulted to exact character matching, heavily penalizing relevant documents for containing different grammatical suffixes or accents. A powerful reminder that a machine learning model is only as robust as its preprocessing pipeline.
+
 Developed by Thea Balanou
